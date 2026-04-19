@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>QA Note — Contributor Profile Portfolio Feature</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#c9d1d9;min-height:100vh;padding:3rem 1.5rem}
+.c{max-width:760px;margin:0 auto}
+h1{font-size:1.65rem;color:#f0f6fc;margin-bottom:.35rem}
+.meta{color:#8b949e;font-size:.85rem;margin-bottom:2.5rem}
+.meta span{margin-right:1.5rem}
+
+.section{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1.4rem 1.8rem;margin-bottom:1.4rem}
+.section h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:#8b949e;margin-bottom:1rem}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;color:#8b949e;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .75rem;border-bottom:1px solid #30363d}
+td{padding:.55rem .75rem;border-bottom:1px solid #21262d;color:#c9d1d9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+
+.pass{color:#3fb950;font-weight:600}
+.fail{color:#f85149;font-weight:600}
+.warn{color:#d29922;font-weight:600}
+.pending{color:#8b949e;font-style:italic}
+
+.badge{display:inline-block;padding:.18rem .6rem;border-radius:4px;font-size:.75rem;font-weight:700;letter-spacing:.04em}
+.badge-pass{background:#0f3a1a;color:#3fb950;border:1px solid #238636}
+.badge-fail{background:#3d0f0f;color:#f85149;border:1px solid #8b1a1a}
+.badge-warn{background:#3d2a00;color:#d29922;border:1px solid #9e6a03}
+
+.friction-list{list-style:none}
+.friction-list li{padding:.5rem 0;border-bottom:1px solid #21262d;font-size:.88rem;display:flex;gap:.75rem;align-items:flex-start}
+.friction-list li:last-child{border-bottom:none}
+.num{color:#8b949e;font-weight:700;min-width:1.4rem;font-size:.85rem;padding-top:.05rem}
+.severity{font-size:.75rem;font-weight:600;padding:.1rem .45rem;border-radius:3px;white-space:nowrap;margin-top:.05rem}
+.sev-high{background:#3d0f0f;color:#f85149;border:1px solid #8b1a1a}
+.sev-med{background:#3d2a00;color:#d29922;border:1px solid #9e6a03}
+.sev-low{background:#0f1f3d;color:#58a6ff;border:1px solid #1f6feb}
+
+.suggestion{font-size:.92rem;color:#c9d1d9;line-height:1.65}
+.suggestion strong{color:#f0f6fc}
+
+.screenshot-box{border:1px dashed #30363d;border-radius:6px;padding:2rem;text-align:center;color:#484f58;font-size:.85rem}
+.screenshot-box p{margin-bottom:.4rem}
+.screenshot-box .label{color:#8b949e;font-size:.78rem}
+
+footer{color:#484f58;font-size:.78rem;margin-top:2rem;text-align:center}
+footer a{color:#58a6ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="c">
+
+  <h1>QA Note — Contributor Profile Portfolio Feature</h1>
+  <p class="meta">
+    <span>📅 April 19, 2026</span>
+    <span>🖥 Windows 11 · Microsoft Edge</span>
+    <span>Tester: pftperry</span>
+  </p>
+
+  <div class="section">
+    <h2>Test Configuration</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Device</td><td>Windows 11</td></tr>
+      <tr><td>Browser</td><td>Microsoft Edge</td></tr>
+      <tr><td>Profile State at Start</td><td>Empty — no prior portfolio entries</td></tr>
+      <tr><td>Feature Under Test</td><td>Contributor Profile — manual portfolio entry</td></tr>
+      <tr><td>Intended Entry Method</td><td>Wallet address export (blocked — not supported)</td></tr>
+      <tr><td>Actual Entry Method</td><td>Manual entry: 1 BTC added for testing</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Pass / Fail Log</h2>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Result</th></tr>
+      <tr>
+        <td>1</td>
+        <td>Attempt wallet address export to pre-fill portfolio</td>
+        <td><span class="badge badge-fail">BLOCKED</span> — export not available via wallet address</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Manually add 1 BTC as portfolio entry</td>
+        <td><span class="badge badge-pass">PASS</span> — entry added without error</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Save and immediately refresh page</td>
+        <td><span class="badge badge-pass">PASS</span> — entry persisted correctly</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Edit existing entry</td>
+        <td><span class="badge badge-pass">PASS</span> — edit flow works as expected</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Friction Points</h2>
+    <ul class="friction-list">
+      <li>
+        <span class="num">1</span>
+        <span class="severity sev-high">HIGH</span>
+        <span>
+          <strong style="color:#f0f6fc">Users tracking portfolios elsewhere won't switch.</strong><br>
+          Anyone already using a dedicated portfolio app (CoinStats, Delta, Zerion, etc.) has no reason to re-enter holdings manually in CMC. The duplication burden is a non-starter for most active users.
+        </span>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <span class="severity sev-high">HIGH</span>
+        <span>
+          <strong style="color:#f0f6fc">Wallet-imported portfolios in CMC can't be exported.</strong><br>
+          Users who track via CMC's own wallet import feature are locked in — they can't pipe that data into the contributor profile. This creates a dead end for CMC's own power users.
+        </span>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <span class="severity sev-med">MED</span>
+        <span>
+          <strong style="color:#f0f6fc">Manual transaction entry creates compounding friction.</strong><br>
+          Adding holdings one-by-one is tolerable for a single test asset, but quickly becomes impractical for users with 10–50+ positions across multiple chains. No bulk import, no CSV, no paste.
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Improvement Suggestion</h2>
+    <p class="suggestion">
+      <strong>Native wallet address import with oracle-based valuation.</strong><br><br>
+      Rather than requiring manual entry or a CMC export step, allow contributors to submit a public wallet address directly to the profile feature. Use on-chain data + price oracles to resolve current holdings and value automatically. This removes all manual steps, works for any chain, and keeps the portfolio live — no re-entry required when holdings change.<br><br>
+      This would also eliminate the CMC middleman dependency entirely and meaningfully reduce friction for the largest user segment (self-custody wallet holders).
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Screenshot — Persisted State</h2>
+    <div class="screenshot-box">
+      <p>📸 Screenshot pending — will be added after test sequence is fully complete.</p>
+      <p class="label">Replace this block with an embedded image or hosted URL when available.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Summary</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>Core add/save/persist flow</td><td><span class="pass">✓ Working</span></td></tr>
+      <tr><td>Edit flow</td><td><span class="pass">✓ Working</span></td></tr>
+      <tr><td>Wallet address entry path</td><td><span class="fail">✗ Not available</span></td></tr>
+      <tr><td>CMC wallet import → profile export</td><td><span class="fail">✗ Not supported</span></td></tr>
+      <tr><td>Bulk import / CSV paste</td><td><span class="fail">✗ Not available</span></td></tr>
+      <tr><td>Screenshot evidence</td><td><span class="pending">⏳ Pending</span></td></tr>
+    </table>
+  </div>
+
+  <footer>
+    QA note by <a href="https://github.com/pftperry">pftperry</a> · First-time user test · April 2026
+  </footer>
+
+</div>
+</body>
+</html>
